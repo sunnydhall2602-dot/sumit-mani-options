@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sumit Mani color options</title>
+<meta name="claude:search" content="Six color options for the website and digital visiting card of Sumit Mani, Advocate. Open any color to see the full profile page and card, then reply with its number.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Sumit Mani, Advocate: color options"><meta property="og:description" content="Open a color, then reply with its number."><meta property="og:image" content="https://sunnydhall2602-dot.github.io/sumit-mani-options/thumbs/emerald.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:#fff;color:#181516;font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+[hidden]{display:none!important}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #3560a3;outline-offset:2px}
+#all{max-width:1240px;margin:auto;padding:clamp(28px,5vw,64px) max(16px,4vw) 60px}
+h1{font:500 clamp(36px,6vw,60px)/1.05 "Bodoni Moda",Didot,serif;font-variation-settings:"opsz" 24;margin:0}
+#all>p{margin:12px 0 34px;font-size:19px;color:#574f50;max-width:56ch}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:34px 26px}
+.g button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.g img{display:block;width:100%;height:auto;aspect-ratio:1280/820;box-shadow:0 0 0 1px #ddd}
+.g b{display:block;font-size:22px;margin-top:12px}.g span{text-decoration:underline;text-underline-offset:4px}
+#one{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border-bottom:1px solid #ddd}
+.top b{margin-right:auto;font-size:18px}.set{display:flex;gap:4px}
+.top button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid #cfc9c9;border-radius:99px;background:#fff}
+.top button[aria-pressed=true]{background:#181516;color:#fff;border-color:#181516}
+iframe{width:100%;height:100%;border:0;display:block}
+#msg{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#181516;color:#fff;padding:12px 18px;border-radius:12px;width:max-content;max-width:88vw}
+@media(max-width:600px){.top b{order:1;flex:1}.top .set.n{order:3;width:100%;justify-content:space-between}.top .back{order:0}.top .set.v{order:2}.top button{padding:0 11px}}
+</style></head><body>
+<main id="all"><h1>Sumit Mani, Advocate</h1><p>Six colors for the website and visiting card. Tap one to open it, then reply with the number you like.</p><div class="g">
+<button type="button" data-go="wine"><img src="thumbs/wine.jpg" alt="Wine design" width="1280" height="820"><b>1. Wine</b><span>Open website and card</span></button>
+<button type="button" data-go="emerald"><img src="thumbs/emerald.jpg" alt="Emerald design" width="1280" height="820"><b>2. Emerald</b><span>Open website and card</span></button>
+<button type="button" data-go="royal"><img src="thumbs/royal.jpg" alt="Royal blue design" width="1280" height="820"><b>3. Royal blue</b><span>Open website and card</span></button>
+<button type="button" data-go="graphite"><img src="thumbs/graphite.jpg" alt="Graphite design" width="1280" height="820"><b>4. Graphite</b><span>Open website and card</span></button>
+<button type="button" data-go="teak"><img src="thumbs/teak.jpg" alt="Teak brown design" width="1280" height="820"><b>5. Teak brown</b><span>Open website and card</span></button>
+<button type="button" data-go="pearl"><img src="thumbs/pearl.jpg" alt="Pearl white design" width="1280" height="820"><b>6. Pearl white</b><span>Open website and card</span></button>
+</div></main>
+<div id="one" hidden><div class="top"><button type="button" class="back" id="back">All colors</button><b id="title"></b>
+<div class="set n" role="group" aria-label="Color"><button type="button" data-color="wine" aria-label="1. Wine">1</button><button type="button" data-color="emerald" aria-label="2. Emerald">2</button><button type="button" data-color="royal" aria-label="3. Royal blue">3</button><button type="button" data-color="graphite" aria-label="4. Graphite">4</button><button type="button" data-color="teak" aria-label="5. Teak brown">5</button><button type="button" data-color="pearl" aria-label="6. Pearl white">6</button></div>
+<div class="set v" role="group" aria-label="View"><button type="button" data-view="profile">Website</button><button type="button" data-view="card">Card</button></div></div>
+<iframe id="frame" title="Design preview"></iframe></div><div id="msg" role="status" hidden></div>
+<script>{
+const T={"wine":"Wine","emerald":"Emerald","royal":"Royal blue","graphite":"Graphite","teak":"Teak brown","pearl":"Pearl white"},K=Object.keys(T),$=i=>document.getElementById(i);let c='',v='profile',y=0,t;
+const draw=()=>{const m=location.hash.slice(1).split('-');const ok=K.includes(m[0]);if(ok&&$('one').hidden)y=scrollY;
+$('all').hidden=ok;$('one').hidden=!ok;if(!ok){c='';$('msg').hidden=true;$('frame').removeAttribute('src');scrollTo(0,y);return}
+c=m[0];v=m[1]==='card'?'card':'profile';$('title').textContent=(K.indexOf(c)+1)+'. '+T[c];
+const s=v+'-'+c+'.html';if($('frame').getAttribute('src')!==s){const f=$('frame').cloneNode();f.src=s;$('frame').replaceWith(f)}
+document.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===c));
+document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v))};
+const go=(k,w)=>{location.hash=k?k+(w==='card'?'-card':''):'all'};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go)go(d.go);else if(d.color)go(d.color,v);else if(d.view)go(c,d.view);else if(b.id==='back')go()});
+addEventListener('message',e=>{if(e.source!==$('frame').contentWindow)return;
+if(e.data==='card'||e.data==='profile')go(c,e.data);
+if(e.data==='vcf'){$('msg').textContent='Save contact will work on the final website.';$('msg').hidden=false;clearTimeout(t);t=setTimeout(()=>$('msg').hidden=true,2800)}});
+addEventListener('hashchange',draw);draw();
+}</script></body></html>

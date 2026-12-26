@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="wine"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sumit Mani, Advocate</title><meta name="description" content="Punjab and Haryana High Court, Chandigarh, District and Sessions Court, Yamunanagar">
+<meta property="og:type" content="profile"><meta property="og:title" content="Sumit Mani, Advocate"><meta property="og:description" content="Punjab and Haryana High Court, Chandigarh, District and Sessions Court, Yamunanagar">
+
+<meta name="theme-color" content="#2e0a12"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"><script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script></head><body>
+<main class="cardpage"><article class="card"><img class="por" src="assets/portrait-cutout.webp" alt="Portrait of Sumit Mani"><div class="b">
+<h1>Sumit Mani</h1><p class="role">Advocate<span>Treasurer, District Bar Association, Jagadhri</span></p>
+<div class="lines"><p><a href="tel:+917404202020">+91 74042 02020</a></p><p>Chamber No. 32, District and Sessions Court, Yamunanagar</p></div>
+<div class="acts"><a class="btn main" href="tel:+917404202020">Call</a><a class="btn" href="https://wa.me/917404202020">WhatsApp</a><a class="btn" href="contact.vcf" download><span>Save<span class="opt"> contact</span></span></a></div>
+<div class="qr"><div>QR needs final link</div>
+<p>Scan for the full profile, or <a href="./index.html">open it here</a>.</p></div></div>
+</article></main>
+<script>
+document.querySelectorAll('[data-share]').forEach(b => b.onclick = async () => {
+  const data = { title: document.title, url: location.href.split('#')[0] };
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(data.url); b.textContent = 'Link copied'; setTimeout(() => b.textContent = 'Share', 2000); }
+  } catch {}
+});
+const nav = document.querySelector('.nav');
+if (nav) { const f = () => nav.classList.toggle('solid', scrollY > 40); addEventListener('scroll', f, { passive: true }); f(); }
+const view = document.querySelector('#view');
+if (view) {
+  const shots = [...document.querySelectorAll('.gal button')]; let i = 0;
+  const show = n => { i = (n + shots.length) % shots.length; const s = shots[i].firstElementChild, im = view.querySelector('img'); im.src = s.src; im.alt = s.alt; view.querySelector('p').textContent = s.alt; };
+  shots.forEach((s, n) => s.onclick = () => { show(n); view.showModal(); });
+  view.querySelector('[data-prev]').onclick = () => show(i - 1);
+  view.querySelector('[data-next]').onclick = () => show(i + 1);
+  view.querySelector('[data-close]').onclick = () => view.close();
+  view.onclick = e => { if (e.target === view) view.close(); };
+  view.onkeydown = e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); };
+}
+const dlg = document.querySelector('#notice');
+if (dlg) {
+  let seen; try { seen = localStorage.getItem('notice'); } catch {}
+  if (!seen && self === top) dlg.showModal();
+  dlg.onclose = () => { try { localStorage.setItem('notice', '1'); } catch {} };
+}
+</script><script>document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+if(h.startsWith('http')){a.target='_blank';a.rel='noopener'}
+else if(/card\.html|index\.html/.test(h)){e.preventDefault();parent.postMessage(h.includes('card')?'card':'profile','*')}
+else if(h.endsWith('.vcf')){e.preventDefault();parent.postMessage('vcf','*')}})</script></body></html>
